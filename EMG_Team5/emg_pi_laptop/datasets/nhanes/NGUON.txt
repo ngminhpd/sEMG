@@ -1,0 +1,26 @@
+CDC/NCHS · NHANES 2013–2014, dữ liệu công khai
+https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/MGX_H.htm
+https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/DEMO_H.htm
+
+grip_reference.json chứa n và các mốc 25%, 50%, 75% của lực bóp
+trong từng nhóm giới tính, thập niên tuổi và bên tay. Đây là thống
+kê mô tả có trọng số, không phải hướng dẫn hay ngưỡng chẩn đoán.
+NHANES là mẫu khảo sát dân số Mỹ, không phải nhóm sau gãy xương.
+
+Chuẩn bị bảng
+- Nối MGX_H và DEMO_H theo SEQN, dùng trọng số WTMEC2YR.
+- Lấy người từ 20 tuổi, có trọng số dương, thực hiện cả hai tay
+  (MGDEXSTS=1) ở tư thế đứng (MGDSEAT=1).
+- MGATHAND định danh tay bắt đầu (1=phải, 2=trái). Ba kết quả của
+  tay tương ứng là MGXH1T1…3 hoặc MGXH2T1…3. Cả ba phải có lực và
+  mức cố gắng được đánh giá là tối đa (mỗi cột hậu tố E bằng 1).
+- Dùng lực lớn nhất trong ba lượt. Các nhóm tuổi chia theo thập
+  niên từ 20 tuổi, nhóm cuối là 80+ như mã tuổi công khai của CDC.
+- Sắp xếp theo lực rồi tìm giá trị đầu tiên khi trọng số tích lũy
+  đạt 25%, 50% hoặc 75%. n là số bản ghi trong nhóm trước trọng số.
+  Dữ liệu nguồn ghi kg; trên giao diện ghi kgf để phân biệt với khối lượng.
+- Bảng phân phối chỉ chứa thống kê, không chứa mã đối tượng.
+
+SHA-256 của dữ liệu CDC dùng để dựng bảng
+MGX_H.xpt 49f0440f0bacf180bd9a674f5411c0bae0230a8c2e5a90a41e8e6754bcb8607b
+DEMO_H.xpt f8f0cbb3085a323d4cde22349b164878fea1e64dbc404e65b5815c7816b547d7

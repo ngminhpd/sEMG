@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EMG</title>
+  <script type="module" crossorigin src="/do-tu-xa/assets/index-BfUUIeZI.js"></script>
+  <link rel="stylesheet" crossorigin href="/do-tu-xa/assets/index-DNJjgmSR.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/" aria-label="EMG">EMG</a>
+  <button id="logout" class="cloud-top" type="button" hidden>Đăng xuất</button>
+</header>
+<main class="other-page archive">
+  <p id="notice" role="status" hidden></p>
+  <section id="login-panel" aria-labelledby="login-title">
+    <form id="login" class="session-assessment">
+      <h1 id="login-title">Đăng nhập</h1>
+      <div class="login-fields">
+        <label for="email">Email Supabase</label>
+        <input id="email" name="email" type="email" autocomplete="username" required>
+        <label for="password">Mật khẩu</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+      </div>
+      <div class="controls"><button class="primary" type="submit">Đăng nhập</button><button id="signup" type="button">Tạo tài khoản</button></div>
+    </form>
+  </section>
+  <section id="archive" hidden>
+    <section id="remote-panel" class="session-assessment" aria-labelledby="remote-title">
+      <div class="result-title"><h2 id="remote-title">Máy đo dùng chung</h2>
+        <div class="controls"><button id="claim" class="primary" type="button" disabled>Giữ lượt đo</button>
+          <button id="release" type="button" hidden>Trả lượt</button></div>
+      </div>
+      <p id="station-status" role="status">Đang kiểm tra trạm.</p>
+      <p id="station-notice" role="status" class="warn" hidden></p>
+      <form id="remote-options" hidden>
+        <div class="remote-options">
+          <label>Nguồn <select name="mode"><option value="ads1015">ADS1015</option><option value="ads1115">ADS1115</option><option value="demo">Mô phỏng</option></select></label>
+          <label>Lọc điện lưới <select name="notch"><option value="50">50 Hz</option><option value="60">60 Hz</option><option value="">Tắt</option></select></label>
+          <label>Bài đo <select name="task"><option>Nghỉ–gồng</option><option>Gập khuỷu</option><option>Nắm tay</option><option>Nâng vai</option></select></label>
+          <label>Cơ <select name="muscle"><option value="">Chưa chọn</option><option>Nhị đầu</option><option>Tam đầu</option><option>Cẳng tay</option><option>Cơ delta</option></select></label>
+          <label>Bên <select name="side"><option value="">Chưa chọn</option><option>trái</option><option>phải</option></select></label>
+          <label>Tư thế <select name="posture"><option>Ngồi</option><option>Đứng</option></select></label>
+          <label>Nghỉ (s) <input name="rest" type="number" min="2" max="20" value="3" required></label>
+          <label>Gồng (s) <input name="active" type="number" min="1" max="15" value="5" required></label>
+          <label>Số lượt <input name="rounds" type="number" min="1" max="8" value="3" required></label>
+        </div>
+        <p id="remote-bmfd" hidden><label><input name="bmfd_confirmed" type="checkbox" disabled> Bài BMFD · Khuỷu 90°, giữ tĩnh ở 50% lực co đẳng trường tối đa đã đo</label></p>
+      <fieldset class="grip-fields" data-grip-options hidden disabled>
+        <legend>Đối chiếu bài nắm tay</legend>
+        <label><input type="checkbox" name="grabmyo_confirmed"> Điện cực cẳng tay theo GRABMyo · ngồi · nghỉ 3 s · nắm 5 s · notch 50 Hz</label>
+        <label><input type="checkbox" name="public_confirmed"> Có số lực bóp cùng bên từ lực kế theo giao thức NHANES</label>
+        <div class="force-details" data-force-details hidden>
+          <label>Lực bóp (kgf)<input name="public_grip_kg" type="number" min="0.1" max="250" step="0.1" disabled></label>
+          <label>Tuổi<input name="public_age" type="number" min="20" max="120" step="1" disabled></label>
+          <label>Giới tính<select name="public_sex" disabled><option value="">Chọn</option><option value="male">Nam</option><option value="female">Nữ</option></select></label>
+        </div>
+      </fieldset>
+        <div class="controls"><button id="remote-connect" type="button">Kết nối nguồn</button>
+          <button id="remote-start" class="primary" type="submit" disabled>Bắt đầu đo</button>
+          <span id="remote-source" class="muted" role="status"></span></div>
+      </form>
+      <div id="remote-plot-tools" class="controls" role="group" aria-label="Điều khiển đồ thị trực tiếp" hidden>
+        <button id="remote-live" type="button" aria-pressed="true">Live</button>
+        <button id="remote-hold" type="button" aria-pressed="false">Giữ hình</button>
+        <button id="remote-cursors" type="button" aria-pressed="false">Cursor A/B</button>
+        <output id="remote-cursor-readout" class="muted"></output>
+      </div>
+      <div id="remote-charts" class="scope remote-scope" hidden></div>
+    </section>
+    <dialog id="remote-guide" aria-labelledby="remote-guide-title">
+      <div class="dialog-head"><h2 id="remote-guide-title">Hướng dẫn phép đo</h2><span id="remote-round"></span></div>
+      <div class="stage"><strong id="remote-stage"></strong><output id="remote-time"></output><span>giây</span></div>
+      <div id="remote-guide-scope" class="scope guide-scope"></div>
+      <p id="remote-guide-notice" class="warn" role="status"></p>
+      <div class="controls"><button id="remote-pause" type="button">Tạm dừng</button><button id="remote-stop" class="danger" type="button">Dừng đo</button></div>
+    </dialog>
+    <div class="pagebar"><h1>Lịch sử đo</h1><div class="controls"><button id="history-more" type="button" hidden>Xem thêm</button><button id="refresh" type="button">Làm mới</button></div></div>
+    <div class="records-table"><table>
+      <thead><tr><th>Thời điểm</th><th>Nguồn</th><th>Thời lượng</th><th>Chất lượng</th><th></th></tr></thead>
+      <tbody id="records"></tbody>
+    </table></div>
+  </section>
+  <section id="record" aria-labelledby="record-title" hidden>
+    <div class="pagebar"><h1 id="record-title">Kết quả đo</h1>
+      <div class="controls"><button id="back" type="button">Lịch sử đo</button><button id="download" type="button">Tải ZIP</button></div>
+    </div>
+    <section class="session-assessment">
+      <h2>Kết luận phiên đo</h2>
+      <p id="session-headline"></p>
+      <p id="session-activation" hidden></p>
+      <p id="adc-finding" class="muted" hidden></p>
+      <p id="session-reference" hidden></p>
+      <p id="measure-context" class="muted"></p>
+      <ul id="issues" hidden></ul>
+      <div id="metrics" class="metrics"></div>
+      <table id="round-table" hidden>
+        <thead><tr><th>Lượt</th><th>RMS đỉnh</th><th>Ngưỡng</th><th>Chênh ngưỡng</th><th>Duy trì</th></tr></thead>
+        <tbody id="rounds"></tbody>
+      </table>
+    </section>
+    <section id="study-progress" class="session-assessment study-progress" hidden></section>
+    <div class="controls playback">
+      <button id="play" class="primary" type="button">Phát</button>
+      <button id="zoom-in" type="button">Zoom +</button>
+      <button id="zoom-out" type="button">Zoom −</button>
+      <button id="whole" type="button">Toàn khung</button>
+      <button id="cursors" type="button" aria-pressed="false">A/B</button>
+    </div>
+    <div id="phases" class="choices phase-buttons"></div>
+    <div id="scope" class="scope replay-scope"></div>
+    <div class="timeline"><input id="timeline" type="range" min="0" max="0" step=".001" value="0" aria-label="Vị trí phát"><output id="position" for="timeline"></output></div>
+    <p id="scope-status" class="scope-status"></p>
+  </section>
+</main>
+<footer><span>EMG</span><span>Biên độ tại đầu ADC</span></footer>
+</body>
+</html>

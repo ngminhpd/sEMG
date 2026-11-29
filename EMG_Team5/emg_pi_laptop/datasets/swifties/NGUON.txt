@@ -1,0 +1,26 @@
+SWIFTIES v5 · Tyndall National Institute
+
+Dữ liệu gốc
+O'Sullivan, Patricia. SWIFTIES (Subject and Wearables data for
+Investigation of Fatiguing Tasks In Extension/flexion of Shoulder/elbow).
+Zenodo. DOI 10.5281/zenodo.15172815.
+https://doi.org/10.5281/zenodo.15172815
+
+Giấy phép Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+Các file đi kèm là bản trích dẫn và chuyển đổi từ dữ liệu gốc.
+- reference.json lưu thời gian duy trì tính bằng giây đã sắp xếp cho
+  32 dòng có dữ liệu ở từng bài trong Subject_Data/Task_Times.csv.
+  Mã người tham gia và thông tin cá nhân được bỏ khỏi bảng này.
+- StSh25.csv và StEl25.csv lấy 20 giây đầu từ EMG Sub3. Tương ứng
+  kênh Del (delta trước) và Bicep (đầu dài cơ nhị đầu cánh tay).
+  Hạ từ 1000 Hz xuống 250 Hz qua bộ lọc chống răng cưa của SciPy,
+  đổi từ mV sang V, thêm 2,5 V bias ảo phù hợp định dạng phát lại.
+  Cột raw_adc bỏ trống vì đây là tín hiệu từ bộ dữ liệu công khai.
+- metadata.json mô tả đơn vị và thông số của hai đoạn mẫu đã đổi.
+
+Bản gốc có EMG, thời gian, Borg RPE và nhiều cảm biến. Gói cài này
+chứa bảng thời gian và hai đoạn sóng EMG, đủ để chạy tham chiếu
+offline. Số liệu tham chiếu mô tả đúng tám bài nghiên cứu. Chỉ đối
+chiếu khi bài đo, tải và tiêu chí kết thúc tương ứng.

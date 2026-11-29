@@ -1,0 +1,7 @@
+{
+  "physical_signal": true,
+  "bias_is_virtual": true,
+  "bias_v": 2.5,
+  "adc_rate_setting": 250,
+  "dataset": "SWIFTIES v5"
+}

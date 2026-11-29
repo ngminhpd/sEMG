@@ -1,0 +1,14 @@
+.grip-fields { margin: 10px 0; padding: 9px; border: 1px solid var(--line); border-radius: 6px; min-width: 0 }
+.grip-fields label { display: flex; align-items: baseline; gap: 5px; margin-bottom: 5px }
+.grip-fields input[type="checkbox"] { flex-shrink: 0 }
+.force-details { display: grid; grid-template-columns: repeat(auto-fit,minmax(90px,1fr)); gap: 6px }
+.force-details label { display: grid }
+.force-details :is(input,select) { width: 100% }
+.study-progress h2 { margin: 6px 0 10px }
+.reference-cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,245px),1fr)); gap: 10px; margin-bottom: 17px }
+.reference-cards article { border: 1px solid var(--line); border-radius: 6px; padding: 12px }
+.reference-cards h3 { font-size: 14px; margin: 0 0 6px }
+.reference-cards p { margin: 7px 0 }
+.progress-table-scroll { overflow-x: auto }
+.progress-table { width: 100%; min-width: 410px }
+.progress-table td, .progress-table th { text-align: left; padding: 7px 8px }

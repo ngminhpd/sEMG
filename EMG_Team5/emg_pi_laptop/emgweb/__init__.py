@@ -1,0 +1,1 @@
+"""Local EMG web application."""

@@ -1,0 +1,226 @@
+{
+  "right:male:20": {
+    "n": 408,
+    "quartiles": [
+      41.6,
+      47.8,
+      53.6
+    ]
+  },
+  "right:male:30": {
+    "n": 422,
+    "quartiles": [
+      45.4,
+      50.3,
+      55.5
+    ]
+  },
+  "right:male:40": {
+    "n": 416,
+    "quartiles": [
+      43.7,
+      48.5,
+      53.3
+    ]
+  },
+  "right:male:50": {
+    "n": 390,
+    "quartiles": [
+      40.2,
+      45.9,
+      50.4
+    ]
+  },
+  "right:male:60": {
+    "n": 357,
+    "quartiles": [
+      37.1,
+      42.4,
+      48.1
+    ]
+  },
+  "right:male:70": {
+    "n": 204,
+    "quartiles": [
+      33.4,
+      38.7,
+      43.6
+    ]
+  },
+  "right:male:80": {
+    "n": 109,
+    "quartiles": [
+      27.2,
+      32.4,
+      36.7
+    ]
+  },
+  "right:female:20": {
+    "n": 424,
+    "quartiles": [
+      27.5,
+      31.2,
+      35.0
+    ]
+  },
+  "right:female:30": {
+    "n": 449,
+    "quartiles": [
+      28.6,
+      31.8,
+      35.0
+    ]
+  },
+  "right:female:40": {
+    "n": 460,
+    "quartiles": [
+      28.1,
+      31.1,
+      33.7
+    ]
+  },
+  "right:female:50": {
+    "n": 383,
+    "quartiles": [
+      26.0,
+      29.3,
+      32.6
+    ]
+  },
+  "right:female:60": {
+    "n": 369,
+    "quartiles": [
+      23.5,
+      26.1,
+      29.9
+    ]
+  },
+  "right:female:70": {
+    "n": 208,
+    "quartiles": [
+      21.5,
+      23.7,
+      27.2
+    ]
+  },
+  "right:female:80": {
+    "n": 88,
+    "quartiles": [
+      17.3,
+      20.4,
+      23.9
+    ]
+  },
+  "left:male:20": {
+    "n": 408,
+    "quartiles": [
+      39.9,
+      45.6,
+      52.0
+    ]
+  },
+  "left:male:30": {
+    "n": 415,
+    "quartiles": [
+      42.3,
+      47.9,
+      53.0
+    ]
+  },
+  "left:male:40": {
+    "n": 413,
+    "quartiles": [
+      42.5,
+      46.8,
+      53.2
+    ]
+  },
+  "left:male:50": {
+    "n": 386,
+    "quartiles": [
+      39.6,
+      44.4,
+      48.5
+    ]
+  },
+  "left:male:60": {
+    "n": 356,
+    "quartiles": [
+      35.7,
+      41.8,
+      46.8
+    ]
+  },
+  "left:male:70": {
+    "n": 204,
+    "quartiles": [
+      33.1,
+      37.1,
+      40.9
+    ]
+  },
+  "left:male:80": {
+    "n": 106,
+    "quartiles": [
+      26.3,
+      30.4,
+      35.1
+    ]
+  },
+  "left:female:20": {
+    "n": 421,
+    "quartiles": [
+      26.0,
+      29.3,
+      32.1
+    ]
+  },
+  "left:female:30": {
+    "n": 444,
+    "quartiles": [
+      26.7,
+      29.9,
+      32.9
+    ]
+  },
+  "left:female:40": {
+    "n": 455,
+    "quartiles": [
+      26.0,
+      29.0,
+      32.5
+    ]
+  },
+  "left:female:50": {
+    "n": 368,
+    "quartiles": [
+      24.9,
+      27.0,
+      30.9
+    ]
+  },
+  "left:female:60": {
+    "n": 370,
+    "quartiles": [
+      22.7,
+      24.9,
+      28.5
+    ]
+  },
+  "left:female:70": {
+    "n": 203,
+    "quartiles": [
+      20.3,
+      22.8,
+      25.7
+    ]
+  },
+  "left:female:80": {
+    "n": 85,
+    "quartiles": [
+      17.5,
+      20.0,
+      22.9
+    ]
+  }
+}

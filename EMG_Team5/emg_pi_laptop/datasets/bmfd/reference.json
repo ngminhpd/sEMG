@@ -1,0 +1,91 @@
+{
+  "title": "Biceps Muscular Failure sEMG Dataset v1",
+  "doi_url": "https://doi.org/10.17632/5mhj643jtf.1",
+  "authors": "L. Garofalo, S. Defauw, G. Calcagno, G. Fiorilli, A. Di Cagno",
+  "license": "CC BY 4.0",
+  "archive_sha256": "a6d5ad93a75edffa353426cd514b84db36f6523e84428bcdecc53d05f6cefe4d",
+  "original_rate_hz": 2000,
+  "cohort": "12 male adults with resistance training experience",
+  "protocol": "Isometric elbow hold at 90 degrees and 50% MVIC",
+  "statistic": "Welch median frequency 30–180 Hz excluding ±2 Hz around 50/60 Hz. Percentage change from 1–3 s to 7–9 s. Median per participant and side, then quartiles across participants.",
+  "sides": {
+    "left": {
+      "participants": 12,
+      "trials": 96,
+      "q1_pct": -4.976,
+      "median_pct": -2.58,
+      "q3_pct": -0.294
+    },
+    "right": {
+      "participants": 12,
+      "trials": 96,
+      "q1_pct": -4.854,
+      "median_pct": -2.147,
+      "q3_pct": -0.955
+    }
+  },
+  "paced_reference": {
+    "dsp": {
+      "fs_hz": 250.0,
+      "lowcut_hz": 20.0,
+      "highcut_hz": 100.0,
+      "order": 4,
+      "notch_q": 30.0
+    },
+    "spectral_band_hz": [
+      30.0,
+      90.0
+    ],
+    "preprocessing": "Polyphase anti-alias resampling, then the app bandpass and selected notch.",
+    "notch": {
+      "off": {
+        "left": {
+          "participants": 12,
+          "trials": 96,
+          "q1_pct": -2.306,
+          "median_pct": -1.03,
+          "q3_pct": 0.321
+        },
+        "right": {
+          "participants": 12,
+          "trials": 96,
+          "q1_pct": -1.506,
+          "median_pct": -0.748,
+          "q3_pct": 0.034
+        }
+      },
+      "50": {
+        "left": {
+          "participants": 12,
+          "trials": 96,
+          "q1_pct": -2.476,
+          "median_pct": -0.869,
+          "q3_pct": 0.389
+        },
+        "right": {
+          "participants": 12,
+          "trials": 96,
+          "q1_pct": -1.636,
+          "median_pct": -0.737,
+          "q3_pct": -0.171
+        }
+      },
+      "60": {
+        "left": {
+          "participants": 12,
+          "trials": 96,
+          "q1_pct": -2.513,
+          "median_pct": -0.881,
+          "q3_pct": 0.533
+        },
+        "right": {
+          "participants": 12,
+          "trials": 96,
+          "q1_pct": -1.253,
+          "median_pct": -0.849,
+          "q3_pct": -0.182
+        }
+      }
+    }
+  }
+}

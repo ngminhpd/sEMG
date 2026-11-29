@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.venv*/
+pi_data/
+laptop_data/
+
+.native/

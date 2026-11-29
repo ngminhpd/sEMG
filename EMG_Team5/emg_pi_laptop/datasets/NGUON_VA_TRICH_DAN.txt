@@ -1,0 +1,74 @@
+GRABMyo subset for EMG Pi replay — source and attribution
+
+Dataset:
+Jiang, N., Pradhan, A., & He, J. (2024). Gesture Recognition and Biometrics
+ElectroMyogram (GRABMyo), version 1.1.0. PhysioNet.
+DOI: https://doi.org/10.13026/89dm-f662
+Source: https://physionet.org/content/grabmyo/1.1.0/
+
+Original publication:
+Pradhan, A., He, J., & Jiang, N. (2022). Multi-day dataset of forearm and wrist
+electromyogram for hand gesture recognition and biometrics. Scientific Data,
+9, 733. https://doi.org/10.1038/s41597-022-01836-y
+
+PhysioNet citation requested by the source:
+Pollard, T., et al. (2026). PhysioNet as a global platform for biomedical research.
+Nature Health. https://doi.org/10.1038/s44360-026-00096-z
+
+License: Creative Commons Attribution 4.0 International (CC BY 4.0).
+License URL: https://creativecommons.org/licenses/by/4.0/
+Full upstream license: grabmyo_original/LICENSE.txt.
+All original dataset rights remain with the credited authors.
+No endorsement by those authors or PhysioNet is implied.
+
+Selection: Session1, participant1, F1, gesture17=Rest and gesture16=Hand Close,
+trial1 and trial2. Gesture names follow the source MotionSequence.txt.
+Record IDs, source URLs and SHA-256 checksums are in grabmyo_hand_demo.json.
+
+Adaptations by this project:
+1. Read WFDB format 16, validate size, first sample and every channel checksum.
+2. For F1, convert each recorded code using its OWN header gain and baseline:
+   physical_mV = (code - baseline) / gain_counts_per_mV.
+   physical_V = physical_mV / 1000.
+3. Offline anti-alias resampling per clip, from 2048 to 325 samples/s, using
+   scipy.signal.resample_poly(up=325, down=2048, window=('kaiser',5.0),
+   padtype='constant'). No amplitude normalization, no added noise and no gain.
+4. Assemble four 5-second clips in rest/hand_close/rest/hand_close order.
+   Insert one second of NO SAMPLES between clips for explicit DSP reset.
+   These gaps are artificial splice boundaries; this is not a continuous
+   original physiological recording. No zeros or fake rest signals fill gaps.
+5. CSV contains 6500 samples, approximately 23 seconds of playback timeline.
+   Sidecar JSON records source file hashes, conversion and adaptation details.
+
+The prepared 325-Hz subset retains a restricted band for this project's DSP
+20..116 Hz; it does NOT retain all original 2048-Hz recording bandwidth.
+Offline resampling is preprocessing, not proof of realtime anti-alias filtering.
+To regenerate the subset, download the listed .dat files and their matching
+.hea files into datasets/grabmyo_original, then run:
+   python3 tools/prepare_grabmyo_subset.py
+The prepared CSV is ready for local playback.
+
+Playback may add a documented virtual DC bias inside the unchanged DSP path;
+it is removed from the displayed source EMG. There is no re-quantization to
+ADS1115 codes. ADC code/rail fields in replay CSV are empty and ADC checks are
+not applicable. Filtered/RMS amplitudes are physical source volts, displayed
+as mV, not voltages amplified by the user's PCB and not muscle force.
+
+Use: software/DSP/viewer validation with a public recording. This small curated
+playlist is not an independent-session classifier evaluation dataset and does
+not validate the PCB, I2C, electrode safety, ADC rate or actual contraction-to-
+screen latency of a live system. Reference labels are not model predictions.
+
+BMFD · BICEPS MUSCULAR FAILURE SEMG DATASET V1
+Nguồn doi.org/10.17632/5mhj643jtf.1
+Garofalo L, Defauw S, Calcagno G, Fiorilli G, Di Cagno A (2025).
+Giấy phép CC BY 4.0.
+Release lưu bảng thống kê tính từ 192 lượt của 12 người tập kháng lực.
+Nguồn thô 234 MB được tải từ Mendeley Data và đối chiếu SHA-256.
+Tái tạo bảng bằng python tools/build_bmfd_reference.py BMFD_data.zip.
+So sánh mô tả cho bài giữ tĩnh cơ nhị đầu, khuỷu 90°, 50% MVIC.
+Các số liệu của nhóm nghiên cứu mô tả thay đổi phổ trong bài đo.
+Từ 4.1.2, có thêm thống kê từ cùng 192 lượt sau khi lấy mẫu lại
+250 Hz và lọc 20–100 Hz bằng bộ lọc của app. Phân tích Welch
+dải 30–90 Hz ở giây 1–3 và 7–9, bỏ vùng ±2 Hz quanh 50/60 Hz.
+Có bảng riêng cho tắt notch, notch 50 Hz và notch 60 Hz.

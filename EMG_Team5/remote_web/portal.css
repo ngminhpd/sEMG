@@ -1,0 +1,27 @@
+.archive { width: min(100%, 1540px); margin-inline: auto }
+.archive #notice { margin: 0 0 14px; border: 1px solid #795a44; border-radius: 6px }
+#login-panel { max-width: 410px; margin: clamp(25px, 10vh, 90px) auto }
+.login-fields { display: grid; gap: 6px; margin: 16px 0 }
+.login-fields label { color: var(--muted) }
+.login-fields input { margin-bottom: 7px }
+.records-table { overflow-x: auto }
+#record .session-assessment { margin-top: 12px }
+.playback { margin: 12px 0 7px }
+#issues { color: var(--amber); padding-inline-start: 21px }
+#scope canvas { border-radius: 7px }
+.remote-options { display:grid; grid-template-columns:repeat(auto-fit,minmax(126px,1fr)); gap:8px; margin:14px 0 }
+.remote-options label { display:grid; gap:4px; color:var(--muted) }
+.remote-options :is(select,input) { width:100% }
+#remote-plot-tools { margin-top:12px }
+#remote-cursor-readout { font-variant-numeric:tabular-nums }
+.remote-scope { margin-top:8px }
+.remote-scope canvas { height:clamp(130px,20vh,210px) }
+#remote-guide { width:min(1050px,94vw) }
+#remote-guide .guide-scope { grid-template-columns:repeat(2,minmax(0,1fr)) }
+#remote-guide .guide-scope canvas { height:clamp(120px,calc((100dvh - 220px)/2),235px) }
+#remote-guide .controls { margin-top:10px }
+#station-notice { margin:4px 0 10px }
+@media (max-width:650px) {
+  #remote-guide .guide-scope { grid-template-columns:1fr }
+  #remote-guide .guide-scope canvas { height:clamp(96px,calc((100dvh - 235px)/4),135px) }
+}

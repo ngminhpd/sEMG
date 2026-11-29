@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="emg-token" content="__NONCE__">
+  <meta name="emg-companion" content="">
+  <title>EMG</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/progress.css">
+  <script type="module" src="/static/app.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/" aria-label="EMG">EMG</a>
+<nav class="tabs" aria-label="Màn hình">
+  <button data-tab="live" aria-selected="true">Đo</button>
+  <button data-tab="replay" aria-selected="false">Phát lại</button>
+  <button data-tab="results" aria-selected="false">Kết quả</button>
+</nav>
+  <div class="connection"><span id="link-dot" class="dot"></span><span id="link-label">Đang mở kết nối</span></div>
+  <button id="cloud-open" class="cloud-top">Đăng nhập</button>
+</header>
+<div id="notice" role="status" hidden></div>
+<section id="hosted-pair" class="session-assessment hosted-pair" aria-labelledby="hosted-pair-title" hidden>
+  <h1 id="hosted-pair-title"><label for="pair-code">Mã kết nối EMG</label></h1>
+  <form id="pair-form" class="pair-form">
+    <input id="pair-code" type="password" autocomplete="off" spellcheck="false" required>
+    <button class="primary" type="submit">Kết nối</button>
+  </form>
+  <p id="pair-status" class="warn" role="status" hidden></p>
+</section>
+
+<main>
+<section id="page-live" class="live-layout">
+  <div class="instrument">
+    <div class="live-heading">
+      <div><h1>Tín hiệu trực tiếp</h1></div>
+      <div class="toolbar">
+        <div class="seg"><button id="live-mode" class="selected">Live</button><button id="hold-mode">Giữ hình</button></div>
+        <label class="window-label"><span class="sr-only">Cửa sổ</span><select id="live-window" data-buttons aria-label="Cửa sổ thời gian"><option value="2">2 s</option><option value="5">5 s</option><option value="10">10 s</option><option value="15" selected>15 s</option><option value="30">30 s</option></select></label>
+        <button data-cursors="live" aria-pressed="false">A/B</button>
+        <details class="plot-tools"><summary>Tùy chọn đồ thị</summary><div class="plot-options">
+          <div class="controls">
+            <button data-zoom="live-in" aria-label="Phóng to">+</button><button data-zoom="live-out" aria-label="Thu nhỏ">−</button>
+            <button data-reset="live">Toàn khung</button>
+            <button data-autoy="live" aria-pressed="true">Tự căn trục Y</button>
+          </div>
+          <details class="channels" id="live-channels"><summary>Kênh hiển thị</summary><div></div></details>
+          <label>Tốc độ vẽ <select id="plot-speed" data-buttons aria-label="Tốc độ vẽ"><option value="25" selected>25 FPS</option><option value="45">45 FPS</option></select></label>
+        </div></details>
+      </div>
+    </div>
+    <div id="live-scope" class="scope"></div>
+    <div class="scope-status" id="live-cursors"></div>
+  </div>
+  <aside class="sidebar">
+    <div class="side-block"><h2>Nguồn tín hiệu</h2>
+      <div class="source-row"><select id="source-mode" data-buttons aria-label="Nguồn tín hiệu">
+        <option value="ads1015" selected>ADS1015</option>
+        <option value="ads1115">ADS1115</option>
+        <option value="demo">Mô phỏng</option><option value="pi_demo">Mô phỏng qua Pi</option>
+      </select><button id="connect">Kết nối</button></div>
+      <p class="small muted" id="source-help">SSH tunnel · cổng 8766</p>
+    </div>
+    <form id="measure-form" class="side-block">
+      <h2 id="task-label">Bài đo</h2>
+      <select name="task" id="task-choice" data-buttons aria-labelledby="task-label">
+        <option value="Nghỉ–gồng">Nghỉ–gồng</option><option>Gập khuỷu</option><option>Nắm tay</option><option>Nâng vai</option>
+      </select>
+      <div class="capture-choices">
+        <div><span id="muscle-label">Cơ đo</span>
+          <select name="muscle_choice" data-buttons aria-labelledby="muscle-label"><option value="">Chưa chọn</option>
+            <option>Nhị đầu</option><option>Tam đầu</option><option>Cẳng tay</option><option>Cơ delta</option>
+          </select>
+        </div>
+        <div><span id="side-label">Bên</span>
+          <select name="arm_side" data-buttons aria-labelledby="side-label"><option value="">Chưa chọn</option><option>Trái</option><option>Phải</option></select>
+        </div>
+        <div><span id="posture-label">Tư thế</span>
+          <select name="posture" data-buttons aria-labelledby="posture-label"><option value="">Chưa chọn</option><option>Ngồi</option><option>Đứng</option></select>
+        </div>
+        <div><span id="notch-label">Lọc điện lưới</span>
+          <select id="notch" data-buttons aria-labelledby="notch-label"><option value="">Tắt</option><option value="50">50 Hz</option><option value="60">60 Hz</option></select>
+          <p class="small muted" id="notch-status" role="status"></p>
+        </div>
+      </div>
+      <div class="fields timings">
+        <label>Nghỉ (s)<input name="rest" type="number" min="2" max="20" required value="3" data-stepper></label>
+        <label>Gồng (s)<input name="active" type="number" min="1" max="15" required value="5" data-stepper></label>
+        <label>Số lượt<input name="rounds" type="number" min="1" max="8" required value="3" data-stepper></label>
+      </div>
+      <div id="measure-bmfd" class="measure-bmfd" hidden>
+        <label class="match-check"><input name="bmfd_confirmed" type="checkbox" disabled> Bài BMFD · Khuỷu 90°, tải 50% lực co đẳng trường tối đa đã đo</label>
+        <p id="measure-bmfd-help" class="small muted">Chọn cơ nhị đầu, bên đo và thời gian gồng từ 10 giây.</p>
+      </div>
+      <fieldset class="grip-fields" data-grip-options hidden disabled>
+        <legend>Đối chiếu bài nắm tay</legend>
+        <label><input type="checkbox" name="grabmyo_confirmed"> Điện cực cẳng tay theo GRABMyo · ngồi · nghỉ 3 s · nắm 5 s · notch 50 Hz</label>
+        <label><input type="checkbox" name="public_confirmed"> Có số lực bóp cùng bên từ lực kế theo giao thức NHANES</label>
+        <div class="force-details" data-force-details hidden>
+          <label>Lực bóp (kgf)<input name="public_grip_kg" type="number" min="0.1" max="250" step="0.1" disabled></label>
+          <label>Tuổi<input name="public_age" type="number" min="20" max="120" step="1" disabled></label>
+          <label>Giới tính<select name="public_sex" disabled><option value="">Chọn</option><option value="male">Nam</option><option value="female">Nữ</option></select></label>
+        </div>
+      </fieldset>
+      <details class="optional"><summary>Đau và góc</summary><div class="fields">
+        <label>Đau trước /10<input name="pain_before" type="number" min="0" max="10" step="0.5" data-stepper></label>
+        <label>Đau sau /10<input name="pain_after" type="number" min="0" max="10" step="0.5" data-stepper></label>
+        <label>Góc đo (°)<input name="rom_deg" type="number" min="0" max="180" step="0.1" data-increment="1" data-stepper></label>
+        <label>Góc KTV đặt (°)<input name="target_deg" type="number" min="0" max="180" step="0.1" data-increment="1" data-stepper></label>
+      </div></details>
+      <button class="primary wide measure-start" id="start" type="submit" disabled>Bắt đầu đo</button>
+    </form>
+    <div class="side-block quality">
+      <p id="quality-label">Chờ kết nối nguồn.</p>
+      <p id="activity-label" class="muted">Hoạt động cơ · Chưa lấy mức nghỉ</p>
+      <div class="live-rate"><span>Tốc độ thu</span><strong id="sample-rate">—</strong></div>
+      <details class="optional"><summary>Thông tin tín hiệu</summary>
+        <dl><dt>Dải lọc DSP</dt><dd id="dsp-rate">—</dd>
+          <dt>Mẫu thiếu khi truyền</dt><dd id="lost">—</dd><dt>Điện áp ADC</dt><dd id="latest">—</dd></dl>
+      </details>
+    </div>
+  </aside>
+</section>
+
+<section id="page-replay" class="other-page" hidden>
+  <div class="pagebar"><h1>Phát lại</h1>
+    <div class="controls"><button id="public-file">Mở GRABMyo</button><button id="import-file">Mở ZIP trên máy</button><input type="file" id="input-file" accept=".zip" hidden>
+      <button data-tab-jump="results">Mở bản ghi đã lưu</button></div></div>
+  <div id="replay-empty" class="empty">Chọn phiên đã lưu hoặc mở ZIP chứa bản ghi EMG.</div>
+  <div id="replay-content" hidden>
+    <div class="toolbar">
+      <button id="play" class="primary">Phát</button>
+      <select id="speed" data-buttons aria-label="Tốc độ phát"><option value="0.25">0,25×</option><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option></select>
+      <button data-zoom="replay-in">Zoom +</button><button data-zoom="replay-out">Zoom −</button>
+      <button data-reset="replay">Toàn khung</button><button data-autoy="replay" aria-pressed="true">AUTO Y</button>
+      <details class="channels" id="replay-channels"><summary>Tín hiệu</summary><div></div></details>
+      <button data-cursors="replay" aria-pressed="false">Cursor A/B</button>
+      <button id="export-section">Xuất đoạn A–B</button>
+    </div>
+    <div id="replay-scope" class="scope replay-scope"></div>
+    <div id="replay-cursors" class="scope-status">Kéo ngang để xem các đoạn khác.</div>
+    <div class="timeline"><input type="range" id="seek" min="0" max="1000" value="0" aria-label="Tua"><output id="play-time"></output></div>
+    <div id="phase-jumps" class="controls"></div>
+    <p class="small muted" id="replay-note"></p>
+  </div>
+</section>
+
+<section id="page-results" class="other-page" hidden>
+  <div class="pagebar"><h1>Kết quả đo</h1><div class="controls">
+    <button id="refresh-list">Làm mới</button><button id="retry-sync" hidden>Đồng bộ</button><button id="history-more" hidden>Xem thêm phiên online</button>
+  </div></div>
+  <section id="session-assessment" class="session-assessment" aria-labelledby="session-assessment-title" hidden>
+    <h2 id="session-assessment-title">Kết luận phiên đo</h2>
+    <p id="session-headline"></p>
+    <dl id="session-findings"></dl>
+    <p id="session-reference" hidden></p>
+    <a id="session-reference-source" target="_blank" rel="noopener noreferrer" hidden></a>
+  </section>
+  <section id="study-progress" class="session-assessment study-progress" hidden></section>
+  <div id="result-detail" class="result-detail" hidden>
+    <div class="result-main"><div class="result-title"><h2 id="result-title"></h2><span id="result-id" class="muted"></span></div>
+      <div id="result-phases" class="choices phase-buttons" role="group" aria-label="Đoạn đo"></div>
+      <div id="result-scope" class="scope result-chart"></div><div id="metrics" class="metrics"></div>
+      <table id="round-table"><thead><tr><th>Lượt</th><th>RMS đỉnh</th><th>Ngưỡng</th><th>Chênh ngưỡng</th><th>Duy trì</th></tr></thead><tbody></tbody></table>
+    </div>
+    <aside class="result-aside">
+      <h2>Chi tiết đoạn đo</h2><p id="assessment"></p>
+      <p id="assessment-detail" class="muted"></p>
+      <ul id="issues" hidden></ul>
+      <p id="rail-detail" class="warn" hidden></p>
+      <ul id="phase-issues" class="phase-issues" hidden></ul>
+      <p id="suggestion" class="muted"></p>
+      <section class="result-reference" aria-labelledby="reference-title">
+        <h2 id="reference-title">Đối chiếu nhóm</h2>
+        <div class="choices" role="group" aria-label="Nhóm tham chiếu">
+          <button type="button" data-reference="healthy" aria-pressed="true">Người khỏe</button>
+          <button type="button" data-reference="clinical" aria-pressed="false">Nhóm bệnh</button>
+        </div>
+        <p id="reference-message" role="status"></p>
+        <a id="reference-source" target="_blank" rel="noopener noreferrer" hidden></a>
+        <button type="button" id="reference-open" hidden>Nhập điều kiện đối chiếu</button>
+      </section>
+
+      <div class="controls"><button id="result-replay">Phát lại</button><button id="result-download">Tải bản ghi</button><button data-tab-jump="live">Đo lại</button><button id="retry-one" hidden>Đo lại 1 lượt</button></div>
+    </aside>
+  </div>
+  <details id="adc-panel" class="reference-panel" hidden>
+    <summary>Chất lượng ADC</summary>
+    <div class="reference-body"><dl id="adc-review"></dl><ul id="adc-gaps" class="phase-issues" hidden></ul></div>
+  </details>
+  <details id="ai-panel" class="reference-panel">
+    <summary>Đối chiếu và theo dõi</summary>
+    <div class="reference-body">
+      <p id="ai-no-record" class="small muted">Hoàn tất phép đo hoặc mở một ZIP bản ghi để tạo phiếu.</p>
+      <form id="ai-form" hidden>
+        <div class="reference-fields">
+          <label>Bài đo <select name="region" required data-buttons aria-label="Bài tham chiếu">
+            <option value="">Chọn bài</option><option value="shoulder">Nâng vai</option>
+            <option value="elbow">Gập khuỷu</option><option value="grip">Nắm tay</option>
+          </select></label>
+          <label>Bên đo <select name="side" required data-buttons aria-label="Bên tham chiếu">
+            <option value="">Chọn bên</option><option value="left">Trái</option>
+            <option value="right">Phải</option>
+          </select></label>
+          <label>Lực đã đo (N) <input name="force" type="number" min="0" max="2500" step="any" placeholder="Tùy chọn"></label>
+        </div>
+        <fieldset id="ai-public-fields" class="ai-reference" hidden>
+          <legend>Đối chiếu dữ liệu công khai</legend>
+          <div id="ai-swifties-fields" hidden>
+            <div class="reference-fields">
+              <label>Bài tham chiếu <select name="public_task" data-buttons aria-label="Bài SWIFTIES">
+                <option value="">Chọn bài SWIFTIES</option>
+                <optgroup id="ai-shoulder-options" label="Vai">
+                  <option value="StSh25">Giữ tĩnh · 25% MVC</option><option value="StSh45">Giữ tĩnh · 45% MVC</option>
+                  <option value="DySh25">Gập/duỗi · 25% MVC</option><option value="DySh45">Gập/duỗi · 45% MVC</option>
+                </optgroup>
+                <optgroup id="ai-elbow-options" label="Khuỷu">
+                  <option value="StEl25">Giữ tĩnh · 25% MVC</option><option value="StEl45">Giữ tĩnh · 45% MVC</option>
+                  <option value="DyEl25">Gập/duỗi · 25% MVC</option><option value="DyEl45">Gập/duỗi · 45% MVC</option>
+                </optgroup>
+              </select></label>
+              <label>Thời gian duy trì (giây) <input name="public_hold_s" type="number" min="0.1" max="3600" step="any"></label>
+            </div>
+            <p class="small muted">Nhập số giây từ bài đã đo theo cùng mức tải và tiêu chí dừng của SWIFTIES. <a href="https://doi.org/10.5281/zenodo.15172815" target="_blank" rel="noopener">Giao thức SWIFTIES</a></p>
+          </div>
+          <div id="ai-nhanes-fields" hidden>
+            <div class="reference-fields">
+              <label>Tuổi <input name="public_age" type="number" min="20" max="120"></label>
+              <label>Nhóm giới tính trong khảo sát <select name="public_sex" data-buttons aria-label="Nhóm khảo sát">
+                <option value="">Chọn nhóm</option><option value="female">Nữ</option><option value="male">Nam</option>
+              </select></label>
+              <label>Lực bóp tốt nhất (kgf) <input name="public_grip_kg" type="number" min="0.1" max="250" step="any"></label>
+            </div>
+            <p class="small muted">Dùng số lực cao nhất của 3 lượt hợp lệ ở tay đã chọn, từ phép đo bằng lực kế ở tư thế đứng. <a href="https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2013/DataFiles/MGX_H.htm" target="_blank" rel="noopener">Giao thức NHANES</a></p>
+          </div>
+          <label class="match-check"><input name="public_confirmed" type="checkbox"> Chỉ số nhập được đo theo giao thức nguồn</label>
+        </fieldset>
+        <details class="ai-reference" id="fatigue-fields" hidden>
+          <summary>Mỏi cơ nhị đầu · BMFD</summary>
+          <label class="match-check"><input name="fatigue_confirmed" type="checkbox"> Bài đo giữ tĩnh cơ nhị đầu, khuỷu 90°, tải 50% MVIC trong ít nhất 10 giây</label>
+          <p class="small muted">So phổ ở giây 1–3 và 7–9. Hỗ trợ ADS1015 4 dây với DSP 250 mẫu/s, lọc 20–100 Hz. Chọn khi đã đo lực tối đa và giữ tải tương ứng.</p>
+        </details>
+        <details class="ai-reference">
+          <summary>So với mốc cá nhân</summary>
+          <div class="reference-fields">
+            <label>Mã theo dõi <input name="person" maxlength="28" placeholder="Ví dụ BN01" pattern="[A-Za-z0-9_\-]{1,28}"></label>
+            <label>Tên thiết lập <input name="protocol" maxlength="100" placeholder="Ví dụ nâng vai 30°, tải 0,5 kg"></label>
+          </div>
+          <label class="match-check"><input name="confirmed" type="checkbox"> Xác nhận cùng người, cơ, vị trí điện cực, tư thế và tải</label>
+          <div class="controls">
+            <button id="ai-baseline" type="button">Lưu làm mốc</button>
+            <button id="ai-track" type="button">Thêm phiên vào theo dõi</button>
+          </div>
+        </details>
+        <div class="controls"><button id="ai-generate" class="primary" type="submit">Tạo nhận định</button></div>
+      </form>
+      <p id="ai-feedback" role="status"></p>
+      <div id="ai-report" class="ai-report" aria-live="polite" hidden></div>
+      <details id="ai-engine-panel" class="optional">
+        <summary>Model local tùy chọn</summary>
+        <p id="ai-status" class="muted" role="status"></p>
+        <progress id="ai-progress" max="100" value="0" aria-label="Tiến độ tải model" hidden></progress>
+        <button type="button" id="ai-install" hidden>Tải model (1,3 GB)</button>
+        <label class="match-check"><input name="use_model" type="checkbox" form="ai-form" disabled> Dùng model để sắp xếp phiếu</label>
+      </details>
+    </div>
+  </details>
+  <details id="swifties-panel" class="reference-panel">
+    <summary>Tra cứu SWIFTIES</summary>
+    <div class="reference-body">
+      <p class="muted">Tham chiếu nghiên cứu về thời gian duy trì bài vai và khuỷu. Chỉ nhập kết quả đã đo với bài, mức tải và điểm dừng tương ứng. Dùng bài do kỹ thuật viên chỉ định cho người đang phục hồi.</p>
+      <form id="swifties-form">
+        <div class="reference-fields">
+          <label>Bài tham chiếu <select id="swifties-task" required data-buttons aria-label="Bài SWIFTIES"></select></label>
+          <label>Thời gian duy trì (giây) <input id="swifties-time" type="number" min="0.1" max="3600" step="any" required></label>
+        </div>
+        <label class="match-check"><input id="swifties-match" type="checkbox" required> Kết quả đã đo cùng bài, mức tải và tiêu chí kết thúc</label>
+        <div class="controls">
+          <button id="swifties-compare" class="primary" disabled>Đối chiếu thời gian</button>
+          <button id="swifties-wave" type="button" hidden>Phát sóng mẫu</button>
+        </div>
+      </form>
+      <p id="swifties-protocol" class="small muted"></p>
+      <p id="swifties-value" role="status"></p>
+      <p class="small muted">SWIFTIES v5 · 32 người trong bộ nghiên cứu · <a href="https://doi.org/10.5281/zenodo.15172815" target="_blank" rel="noopener">Nguồn và giao thức đo</a></p>
+    </div>
+  </details>
+  <div class="list-heading"><h2>Lịch sử đo</h2><span id="cloud-state" class="muted"></span></div>
+  <div class="session-table"><table class="sessions"><thead><tr><th>Thời điểm</th><th>Nguồn</th><th>Thời lượng</th><th>Chất lượng</th><th>Đồng bộ</th><th>Thao tác</th></tr></thead><tbody id="session-rows"></tbody></table></div>
+  <p class="small muted" id="list-help">Phiên đo được lưu trên máy. Đăng nhập để đồng bộ.</p>
+</section>
+</main>
+
+
+<dialog id="guided-dialog" aria-labelledby="guide-title">
+  <div class="dialog-head"><h2 id="guide-title">Hướng dẫn phép đo</h2><span id="guide-round"></span></div>
+  <div class="stage"><strong id="guide-stage">NGHỈ</strong><output id="guide-time">03</output><span>giây</span></div>
+  <p id="guide-text"></p><p id="guide-next" class="muted"></p>
+  <progress id="guide-progress" max="1" value="0"></progress>
+  <div id="guide-scope" class="scope guide-scope"></div>
+  <div class="dialog-actions"><span id="guide-issue" role="status"></span><button id="pause">Tạm dừng</button><button id="stop" class="danger">Dừng đo</button></div>
+</dialog>
+
+<dialog id="cloud-dialog" aria-labelledby="cloud-title">
+  <form id="cloud-form">
+    <div class="dialog-head"><h2 id="cloud-title">Lưu trữ Supabase</h2><button type="button" id="cloud-close" aria-label="Đóng">×</button></div>
+    <p class="muted">Dùng tài khoản vận hành được tạo trong Supabase. Các phiên chờ chưa có chủ sở hữu sẽ gắn với tài khoản này khi tải lên.</p>
+    <div id="cloud-fields">
+      <label>Email<input name="email" type="email" autocomplete="username" required></label>
+      <label>Mật khẩu<input name="password" type="password" autocomplete="current-password" required></label>
+    </div>
+    <p id="login-status" role="status"></p>
+    <div class="controls"><button type="submit" class="primary" id="login">Đăng nhập</button><button type="button" id="logout" hidden>Đăng xuất</button></div>
+  </form>
+</dialog>
+</body>
+</html>

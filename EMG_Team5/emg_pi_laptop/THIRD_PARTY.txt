@@ -1,0 +1,14 @@
+Third-party components installed separately, not bundled as binaries:
+- NumPy (BSD-3-Clause): https://numpy.org/
+- SciPy (BSD-3-Clause, includes additional third-party notices): https://scipy.org/
+- PyQtGraph (MIT): https://www.pyqtgraph.org/
+- PySide6 / Shiboken6 (Qt for Python, LGPL/GPL/commercial licensing as provided
+  by the upstream distributions): https://www.qt.io/qt-for-python
+- smbus2 (MIT): https://github.com/kplindegaard/smbus2
+
+See the licenses included in each installed distribution for full terms.
+Dataset GRABMyo: CC BY4.0, with original LICENSE.txt and required attribution
+in datasets/. Source identifiers and checksums are listed in
+datasets/grabmyo_hand_demo.json for the prepared replay subset.
+
+- Colorama (BSD-3-Clause): https://github.com/tartley/colorama
