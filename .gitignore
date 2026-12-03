@@ -1,0 +1,12 @@
+# Ignore Word documents and Office temporary files
+*.doc
+*.docx
+*.docm
+~$*.doc
+~$*.docx
+~$*.xlsx
+
+# OS and editor metadata
+.DS_Store
+Thumbs.db
+
